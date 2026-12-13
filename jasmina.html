@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>Жасминага — кичик мактуб</title>
+<style>
+:root{--bg:#17152b;--pink:#ff8eb8;--lav:#b7a4ff;--white:#fff8fc;--muted:#c9bfd4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#49305f 0,transparent 38%),radial-gradient(ellipse at 90% 85%,#62334f 0,transparent 36%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:22px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:240px;height:240px;border:1px solid #ffffff14;border-radius:50%;pointer-events:none}
+body:before{top:-100px;right:-70px}
+body:after{bottom:-130px;left:-80px;width:320px;height:320px}
+.shell{width:min(680px,100%);position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:8px;box-shadow:0 0 14px var(--pink)}
+.card{min-height:510px;border:1px solid #ffffff22;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff08);backdrop-filter:blur(16px);box-shadow:0 30px 90px #08061280;padding:clamp(25px,6vw,54px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.page{display:none;animation:in .45s ease both}
+.page.active{display:block}
+.kicker{color:var(--pink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(42px,10vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0 14px}
+h2{font-size:clamp(30px,7vw,48px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 18px}
+.grad{background:linear-gradient(90deg,#ffd1e3,#bdb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:16px;line-height:1.8;color:#e3dbe8;max-width:510px}
+.emblem{font-size:54px;filter:drop-shadow(0 8px 22px #ff8eb855);margin-bottom:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+button{border:0;border-radius:999px;padding:13px 20px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(100deg,#ff8eb8,#b7a4ff);color:#24172e;box-shadow:0 8px 24px #ff8eb833}
+.secondary{background:#ffffff12;color:var(--white);border:1px solid #ffffff2b}
+.note{border-left:2px solid var(--pink);padding:4px 0 4px 18px;margin:24px 0;color:#f4dce8;line-height:1.8}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:16px 5px 0}
+.count{font-size:12px;color:var(--muted);letter-spacing:.12em}
+.progress{height:3px;background:#ffffff18;border-radius:5px;overflow:hidden;margin-top:14px}
+.bar{height:100%;width:20%;background:linear-gradient(90deg,var(--pink),var(--lav));transition:width .3s}
+.heart{position:absolute;right:28px;top:24px;color:#ff9fc1;font-size:20px;opacity:.8}
+.signature{font-family:Georgia,serif;font-style:italic;color:#ffd0e2;font-size:22px;margin-top:24px}
+#result{display:none}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.card{min-height:570px;border-radius:24px}.top{font-size:10px}.nav{margin-top:12px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="top">
+    <span><i class="dot"></i>кичик мактуб</span>
+    <span>01 — 05</span>
+  </div>
+
+  <section class="card">
+    <div class="heart">✦</div>
+
+    <article class="page active">
+      <div class="emblem">✿</div>
+      <div class="kicker">Сен учун тайёрланди</div>
+      <h1 class="grad">Жасмина</h1>
+      <p>Сенга айтишни истаган бир нечта самимий гапларим бор. Бу кичик саҳифаларни шошилмасдан кўриб чиқ.</p>
+      <div class="actions">
+        <button class="primary" onclick="go(1)">Мактубни очиш →</button>
+      </div>
+    </article>
+
+    <article class="page">
+      <div class="kicker">01 / Нега ёзяпман?</div>
+      <h2>Оддий, самимий бир гап…</h2>
+      <p>Сен билан танишганимдан кейин сен ҳақингда янада кўпроқ билишга қизиқиб қолдим. Суҳбатинг, ўзингга хослигинг менда яхши таассурот қолдирди.</p>
+      <div class="note">Шунинг учун бу мактубни ёзяпман — ҳисларимни одоб билан билдириш учун.</div>
+      <div class="actions">
+        <button class="primary" onclick="go(2)">Давом этиш →</button>
+        <button class="secondary" onclick="go(0)">Орқага</button>
+      </div>
+    </article>
+
+    <article class="page">
+      <div class="kicker">02 / Менинг фикрим</div>
+      <h2 class="grad">Сенга қизиқишим бор.</h2>
+      <p>Ростини айтсам, сен менга ёқасан. Агар сен ҳам хоҳласанг, бир-биримизни яхшироқ таниб, бемалол суҳбатлашишни истардим.</p>
+      <p>Лекин сенинг ҳисларинг бошқача бўлса ҳам, буни тушунаман ва қарорингни ҳурмат қиламан.</p>
+      <div class="actions">
+        <button class="primary" onclick="go(3)">Охирги саҳифа →</button>
+        <button class="secondary" onclick="go(1)">Орқага</button>
+      </div>
+    </article>
+
+    <article class="page">
+      <div class="kicker">03 / Якун</div>
+      <h2>Ҳеч қандай мажбурият йўқ. ♡</h2>
+      <p>Жавоб беришинг шарт эмас. Фақат шу гапларимни билиб қўйишингни истадим. Сенга чин дилдан яхши кунлар тилайман, Жасмина.</p>
+      <div class="signature">Самимий тилаклар билан ♡</div>
+      <div class="actions">
+        <button class="primary" onclick="go(4)">Кичик савол →</button>
+        <button class="secondary" onclick="go(0)">Бошидан кўриш ↺</button>
+      </div>
+    </article>
+
+    <article class="page">
+      <div class="kicker">04 / Сенинг жавобинг</div>
+      <h2 class="grad">Сенинг ҳам менга кўнглинг борми? ♡</h2>
+      <p>Жавобингни билгим келади. Қайси жавобни танлашингдан қатъи назар, қарорингни ҳурмат қиламан.</p>
+
+      <div class="actions">
+        <button class="primary" onclick="answer()">Ҳа 💗</button>
+        <button class="secondary" onclick="answer()">Йўқ</button>
+      </div>
+
+      <div id="result">
+        <div class="note">
+          Илтимос, буни менга Директда айт. ♡
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="nav">
+    <span class="count" id="count">САҲИФА 1 / 5</span>
+    <span class="count">♡</span>
+  </div>
+</main>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const bar=document.getElementById('bar');
+const count=document.getElementById('count');
+
+function go(n){
+  pages.forEach((p,i)=>p.classList.toggle('active',i===n));
+  bar.style.width=((n+1)/pages.length*100)+'%';
+  count.textContent=САҲИФА ${n+1} / ${pages.length};
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function answer(){
+  document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>
